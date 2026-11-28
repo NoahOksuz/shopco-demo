@@ -141,11 +141,13 @@ def shown_delivery_fee(cart: dict) -> float:
 
 
 def basket_total(cart: dict) -> float:               # what the cart shows and what we'd charge
-    return subtotal(cart) - cart["discount"] + shown_delivery_fee(cart)
+    discount = round(subtotal(cart) * COUPONS[cart["coupon"]], 2) if cart["coupon"] in COUPONS else 0.0
+    return subtotal(cart) - discount + shown_delivery_fee(cart)
 
 
 def repriced_total(cart: dict) -> float:             # the "order service": prices from scratch
-    return subtotal(cart) - cart["discount"] + live_delivery_fee(cart, cart["delivery_method"] or "standard")
+    discount = round(subtotal(cart) * COUPONS[cart["coupon"]], 2) if cart["coupon"] in COUPONS else 0.0
+    return subtotal(cart) - discount + live_delivery_fee(cart, cart["delivery_method"] or "standard")
 
 
 # ------------------------------------------------------------------ logging middleware
