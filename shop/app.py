@@ -253,7 +253,7 @@ def page(title: str, body: str, cart: dict | None = None) -> str:
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · ShopCo</title>
 <style>{CSS}</style></head><body>
-<nav class="top"><span class="brand">ShopCo</span><a href="/">Shop</a><a href="/cart">Cart</a><a href="/gift-card">Gift cards</a><a href="/help">Help</a><form method="get" action="/search" role="search" style="margin:0 0 0 auto;display:flex;gap:.4rem;align-items:center"><label>Search products <input name="q" type="search" aria-label="Search products" style="width:9rem"></label><button>Search</button></form></nav>
+<nav class="top"><span class="brand">ShopCo</span><a href="/">Shop</a><a href="/cart">Cart</a><a href="/gift-card">Gift cards</a><a href="/help">Help</a><form method="get" action="/search" role="search" style="margin:0 0 0 auto;display:flex;gap:.4rem;align-items:center"><label>Search products <input name="q" type="search" aria-label="Search products" style="width:9rem" onkeydown="if(event.key==='Enter')event.preventDefault()"></label><button>Search</button></form></nav>
 {strip}{body}</body></html>"""
 
 
