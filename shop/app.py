@@ -137,7 +137,7 @@ def live_delivery_fee(cart: dict, method: str) -> float:
 
 
 def shown_delivery_fee(cart: dict) -> float:
-    return cart["delivery_fee"] if cart["delivery_method"] else live_delivery_fee(cart, "standard")
+    return live_delivery_fee(cart, cart["delivery_method"] or "standard")
 
 
 def basket_total(cart: dict) -> float:               # what the cart shows and what we'd charge
